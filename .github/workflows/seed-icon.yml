@@ -1,5 +1,9 @@
 name: seed-icon
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/seed-icon-trigger.txt'
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,11 +17,12 @@ jobs:
           mkdir -p assets
           curl -L --fail -o assets/app-icon.png "https://aka.doubaocdn.com/s/NjUdJ1usGz"
           ls -l assets/app-icon.png
-          python3 -c "import sys;d=open('assets/app-icon.png','rb').read();print(len(d));sys.exit(0 if d[:8]==b'\x89PNG\r\n\x1a\n' else 1)"
+          python3 -c "import sys;d=open('assets/app-icon.png','rb').read();print('bytes',len(d));sys.exit(0 if d[:8]==b'\x89PNG\r\n\x1a\n' else 1)"
       - name: commit
         run: |
           git config user.name "li-ke-bot"
           git config user.email "bot@users.noreply.github.com"
           git add assets/app-icon.png
+          git diff --cached --quiet && echo "no change" && exit 0
           git commit -m "add app icon asset"
           git push
