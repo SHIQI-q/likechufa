@@ -6,211 +6,303 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a0c10">
 <title>力刻出发 · 力刻戈壁250 本地化用车助手</title>
+<link rel="icon" href="assets/app-icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/app-icon.png">
 <meta name="description" content="力刻出发：力刻戈壁250 的无感解锁、车辆动态监听、ECU 报码提醒、仪表投屏与完全本地化方案。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="力刻出发 · 力刻戈壁250">
 <meta property="og:description" content="无感解锁、动态监听、ECU 报码、仪表投屏，完全本地化。">
 <style>
   :root{
-    --bg:#0a0c10; --surface:#11151c; --surface2:#0e1219;
-    --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.16);
-    --text:#f5f3ee; --muted:#9aa3b2; --dim:#6f7886;
-    --accent:#ff6a1a; --accent-light:#ff9a4d; --success:#55e6a5;
+    --bg:#0a0c10;--surface:#11151c;--line:rgba(255,255,255,.09);--line-strong:rgba(255,255,255,.16);
+    --text:#f5f3ee;--muted:#9aa3b2;--dim:#6f7886;
+    --orange:#ff6a1a;--orange-l:#ff9a4d;--cyan:#58baff;--amber:#ffbe54;--green:#55e6a5;--violet:#9484ff;
     --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
   }
   *,*::before,*::after{box-sizing:border-box}
-  html,body{height:100%}
+  html{
+    scroll-behavior:smooth;scroll-snap-type:y mandatory;-webkit-text-size-adjust:100%;
+    background:var(--bg);
+  }
   body{
-    margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);
-    font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;
-    display:flex;flex-direction:column;height:100vh;overflow:hidden;
-    background-image:radial-gradient(900px 520px at 12% -8%,rgba(255,106,26,.10),transparent 62%),
-                     radial-gradient(760px 480px at 92% 108%,rgba(85,230,165,.07),transparent 60%);
+    margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+    font-size:15.5px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
-  /* 全屏极淡网格，压住大面积留白 */
-  body::before{
-    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-    background-image:
-      linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
-    background-size:72px 72px;
-    -webkit-mask-image:radial-gradient(1200px 760px at 46% 34%,#000 26%,transparent 76%);
-    mask-image:radial-gradient(1200px 760px at 46% 34%,#000 26%,transparent 76%);
-  }
-
-  h1,h2,h3{margin:0;line-height:1.18;letter-spacing:-.02em;font-weight:800}
+  h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.025em;font-weight:800}
   p,ul,ol,dl,dd{margin:0;padding:0}
   li{list-style:none}
   img{display:block;max-width:100%}
   a{color:inherit;text-decoration:none}
+  a:hover{color:var(--orange-l)}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-  :focus-visible{outline:2px solid var(--accent-light);outline-offset:3px;border-radius:5px}
+  :focus-visible{outline:2px solid var(--orange-l);outline-offset:3px;border-radius:6px}
 
-  /* ============ 一屏舞台 ============ */
-  .stage{
-    position:relative;z-index:1;
-    flex:1;min-height:0;display:grid;
-    grid-template-columns:1.06fr .62fr 1.16fr;
-    gap:clamp(16px,2vw,34px);
-    padding:clamp(14px,2.2vh,30px) clamp(20px,2.6vw,44px) clamp(10px,1.4vh,18px);
-    align-items:stretch;
+  /* ===================== 每一屏的骨架 ===================== */
+  .sec{
+    position:relative;isolation:isolate;overflow:hidden;
+    min-height:100vh;display:flex;align-items:center;
+    padding:clamp(38px,7.4vh,96px) 0;
+    scroll-snap-align:start;scroll-snap-stop:always;
   }
-  .pane{min-height:0;min-width:0}
+  .sec__in{
+    position:relative;z-index:2;
+    width:min(1320px,calc(100% - clamp(60px,6.4vw,148px)));margin-inline:auto;
+    display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(44px,5.6vw,112px);align-items:center;
+  }
+  .sec--p2 .sec__in{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(38px,4.4vw,86px)}
 
-  /* ---- 左：主张 + 下载 ---- */
-  .intro{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.5vh,18px)}
-  /* 左侧：暖光晕 + 虚线圆弧 + 细刻度 */
-  .intro::before{
-    content:"";position:absolute;z-index:-1;left:-190px;top:-150px;width:480px;height:480px;border-radius:50%;
-    background:radial-gradient(closest-side,rgba(255,106,26,.20),rgba(255,106,26,.05) 58%,transparent 76%);
-    filter:blur(8px);pointer-events:none;
+  /* 每屏通用背景：网格 + 光晕 */
+  .sec::before{
+    content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.026) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.026) 1px,transparent 1px);
+    background-size:76px 76px;
+    -webkit-mask-image:radial-gradient(closest-side at var(--gx,50%) var(--gy,46%),#000 18%,transparent 76%);
+    mask-image:radial-gradient(closest-side at var(--gx,50%) var(--gy,46%),#000 18%,transparent 76%);
   }
-  .intro::after{
-    content:"";position:absolute;z-index:-1;left:clamp(-90px,-4vw,-40px);bottom:clamp(-120px,-9vh,-50px);
-    width:clamp(200px,20vw,300px);aspect-ratio:1;border-radius:50%;
-    border:1px dashed rgba(255,255,255,.075);pointer-events:none;
+  .sec::after{
+    content:"";position:absolute;z-index:-1;pointer-events:none;
+    width:min(78vw,940px);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(closest-side,var(--glow,rgba(255,106,26,.15)),transparent 72%);
+    filter:blur(4px);
+    top:var(--ght,-24%);right:var(--ghr,-16%);
   }
-  .brand{display:inline-flex;align-items:center;gap:9px;font-weight:800}
-  .brand__mark{
-    display:grid;place-items:center;width:34px;height:34px;border-radius:10px;
-    background:linear-gradient(135deg,#ffb35e,#ff6a1a);color:#14090a;font-size:12.5px;font-weight:900;
-  }
-  .brand__name{display:flex;flex-direction:column;line-height:1.15}
-  .brand__name b{font-size:15px}
-  .brand__name span{color:var(--dim);font-size:10px;font-weight:600;letter-spacing:.08em}
+  .sec--hero{--gx:32%;--gy:42%;--glow:rgba(255,106,26,.20);--ght:-30%;--ghr:-6%}
+  .sec--p1{--gx:64%;--gy:58%;--glow:rgba(255,106,26,.16);--ght:12%;--ghr:-18%}
+  .sec--p2{--gx:42%;--gy:40%;--glow:rgba(88,186,255,.15);--ght:-26%;--ghr:-24%}
+  .sec--p3{--gx:66%;--gy:30%;--glow:rgba(255,190,84,.15);--ght:-18%;--ghr:-14%}
+  .sec--p4{--gx:44%;--gy:62%;--glow:rgba(85,230,165,.13);--ght:18%;--ghr:-20%}
+  .sec--p5{--gx:60%;--gy:44%;--glow:rgba(148,132,255,.15);--ght:-22%;--ghr:-16%}
+  .sec--dl{--gx:50%;--gy:40%;--glow:rgba(255,106,26,.22);--ght:-34%;--ghr:2%}
 
-  .pill{
-    align-self:flex-start;display:inline-flex;align-items:center;gap:7px;
-    padding:5px 11px;border:1px solid rgba(255,106,26,.4);border-radius:999px;
-    background:rgba(255,106,26,.12);color:var(--accent-light);font-size:11.5px;font-weight:700;
+  /* 每屏各自的装饰层 */
+  .deco{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+  .deco i,.deco svg{position:absolute;display:block}
+
+  /* 雷达弧（首屏 / 01） */
+  .deco--radar i{border:1px dashed rgba(255,106,26,.22);border-radius:50%;right:-90px;bottom:-120px}
+  .deco--radar i:nth-child(1){width:300px;height:300px}
+  .deco--radar i:nth-child(2){width:470px;height:470px;right:-140px;bottom:-170px;border-color:rgba(255,255,255,.06)}
+  .deco--radar i:nth-child(3){width:650px;height:650px;right:-200px;bottom:-230px;border-color:rgba(255,255,255,.045)}
+
+  /* 投屏斜光（02） */
+  .deco--streak i{height:1px;left:26%;width:88%;top:var(--t)}
+  .deco--streak i:nth-child(1){--t:24%;background:linear-gradient(90deg,transparent,rgba(88,186,255,.38),transparent);transform:rotate(-6deg)}
+  .deco--streak i:nth-child(2){--t:62%;background:linear-gradient(90deg,transparent,rgba(88,186,255,.20),transparent);transform:rotate(-6deg)}
+  .deco--streak i:nth-child(3){--t:80%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);transform:rotate(-6deg)}
+
+  /* 故障波形（03） */
+  .deco--wave svg{left:0;right:0;bottom:5%;width:100%;height:180px;opacity:.55}
+
+  /* 转速刻度环（04） */
+  .deco--tick i{left:72%;top:54%;width:min(84vw,780px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+    background:repeating-conic-gradient(from -110deg,rgba(85,230,165,.20) 0 .45deg,transparent .45deg 6deg);
+    -webkit-mask-image:radial-gradient(closest-side,transparent 62%,#000 63%,#000 66%,transparent 67%);
+    mask-image:radial-gradient(closest-side,transparent 62%,#000 63%,#000 66%,transparent 67%);
   }
-  .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .deco--tick i:nth-child(2){width:min(92vw,880px);background:none;border:1px dashed rgba(255,255,255,.05);
+    -webkit-mask-image:none;mask-image:none}
 
-  .intro h1{font-size:clamp(26px,3.1vw,42px);letter-spacing:-.03em}
-  .intro h1 em{font-style:normal;color:var(--accent)}
-  .lede{color:var(--muted);font-size:clamp(12.5px,1.05vw,14.5px);max-width:44ch}
+  /* 本地化轨道（05） */
+  .deco--orbit i{left:78%;top:52%;border-radius:50%;border:1px solid rgba(148,132,255,.13);transform:translate(-50%,-50%) rotate(-18deg)}
+  .deco--orbit i:nth-child(1){width:520px;height:520px}
+  .deco--orbit i:nth-child(2){width:730px;height:730px;border-style:dashed;border-color:rgba(255,255,255,.055)}
+  .deco--orbit i:nth-child(3){width:330px;height:330px;border-color:rgba(148,132,255,.26)}
 
-  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;color:var(--dim);font-size:12px}
-  .meta b{color:var(--text);font-weight:700}
-  .meta i{font-style:normal;color:var(--line-strong)}
+  /* 下载页光束 */
+  .deco--burst i{left:64%;top:-30%;width:2px;height:130vh;transform-origin:top;
+    background:linear-gradient(180deg,transparent,rgba(255,106,26,.30),transparent);filter:blur(1px)}
+  .deco--burst i:nth-child(1){transform:rotate(8deg)}
+  .deco--burst i:nth-child(2){transform:rotate(-9deg);opacity:.6}
+  .deco--burst i:nth-child(3){transform:rotate(21deg);opacity:.35}
 
-  .cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    min-height:44px;padding:0 20px;border:1px solid transparent;border-radius:12px;
-    font-size:13.5px;font-weight:700;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease;
-  }
+  /* ===================== 通用排版件 ===================== */
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;
+    color:var(--accent,var(--orange-l));text-transform:uppercase}
+  .kicker::before{content:"";width:22px;height:1px;background:var(--accent,var(--orange))}
+  .sec h2{font-size:clamp(34px,4.6vw,62px);margin-top:24px}
+  .sec h2 em{font-style:normal;color:var(--accent,var(--orange));margin-left:.05em}
+  .sub{color:var(--muted);font-size:clamp(14px,1.2vw,17.5px);margin-top:24px;max-width:52ch}
+
+  .rows{margin-top:clamp(30px,5.4vh,58px);border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:clamp(88px,7.8vw,132px) 1fr;gap:26px;padding:clamp(14px,2.5vh,27px) 0;border-bottom:1px solid var(--line)}
+  .row dt{color:var(--dim);font-size:13px;letter-spacing:.02em}
+  .row dd{color:#dde3ec;font-size:15px;line-height:1.65}
+  .row dd b{color:#fff}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:46px;padding:0 22px;border:1px solid transparent;border-radius:12px;
+    font-size:14px;font-weight:700;transition:transform .18s,box-shadow .18s,background-color .18s}
   .btn svg{width:16px;height:16px;flex:none}
-  .btn--primary{background:linear-gradient(135deg,#ffb15c,#ff6a1a);color:#14090a;box-shadow:0 10px 26px rgba(255,106,26,.26)}
-  .btn--primary:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(255,106,26,.34)}
-  .btn--ghost{border-color:var(--line-strong);background:rgba(255,255,255,.05);font-size:13px;min-height:44px}
+  .btn--primary{background:linear-gradient(135deg,#ffb15c,#ff6a1a);color:#14090a;box-shadow:0 12px 30px rgba(255,106,26,.28)}
+  .btn--primary:hover{transform:translateY(-1px);box-shadow:0 16px 36px rgba(255,106,26,.36)}
+  .btn--ghost{border-color:var(--line-strong);background:rgba(255,255,255,.05)}
   .btn--ghost:hover{background:rgba(255,255,255,.09)}
 
-  .notice{
-    display:flex;align-items:flex-start;gap:8px;padding:9px 12px;
-    border:1px solid rgba(255,106,26,.34);border-left:3px solid var(--accent);
-    border-radius:10px;background:rgba(255,106,26,.08);font-size:11.8px;line-height:1.5;color:#ffcba6;
-  }
-  .notice b{color:#fff;font-weight:800}
+  /* ===================== 首屏 ===================== */
+  .brand{display:flex;width:fit-content;align-items:center;gap:10px;font-weight:800}
+  .brand__logo{width:62px;height:62px;flex:none;border-radius:15px;background:#0d1015;
+    object-fit:contain;box-shadow:0 10px 26px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1),
+      0 0 22px rgba(255,106,26,.18)}
+  .brand__name{display:flex;flex-direction:column;line-height:1.15}
+  .brand__name b{font-size:15.5px}
+  .brand__name span{color:var(--dim);font-size:10px;font-weight:600;letter-spacing:.09em}
+
+  .hero__pill{display:flex;width:fit-content;align-items:center;gap:7px;margin-top:clamp(22px,3.6vh,38px);
+    padding:7px 14px;border:1px solid rgba(255,106,26,.4);border-radius:999px;
+    background:rgba(255,106,26,.12);color:var(--orange-l);font-size:11.5px;font-weight:700}
+  .hero__pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
+  .hero h1{font-size:clamp(30px,3.6vw,58px);margin-top:18px;letter-spacing:-.03em}
+  .hero h1 em{font-style:normal;color:var(--orange)}
+  .hero .sub{margin-top:22px;font-size:clamp(14px,1.2vw,17px)}
+  .hero__meta{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin-top:28px;color:var(--dim);font-size:13px}
+  .hero__meta b{color:var(--text)}
+  .hero__meta i{font-style:normal;color:var(--line-strong)}
+  .hero__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(18px,3vh,28px)}
+  .hero__more{display:inline-flex;align-items:center;gap:6px;margin-top:clamp(22px,4vh,38px);
+    color:var(--orange-l);font-size:13px;font-weight:700}
+  .hero__more::after{content:"→";transition:transform .18s}
+  .hero__more:hover::after{transform:translateX(4px)}
+
+  .notice{display:flex;align-items:flex-start;gap:8px;margin-top:clamp(16px,2.4vh,22px);padding:10px 14px;max-width:31em;
+    border:1px solid rgba(255,106,26,.32);border-left:3px solid var(--orange);border-radius:10px;
+    background:rgba(255,106,26,.08);font-size:12px;line-height:1.55;color:#ffcba6}
+  .notice b{color:#fff}
   .notice button{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 
-  /* ---- 中：真机画面 ---- */
-  .shot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;position:relative}
-  .shot__frame{
-    position:relative;min-height:0;display:flex;justify-content:center;align-items:center;
-    padding:8px;border-radius:30px;
-    background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.02));
-    border:1px solid var(--line);box-shadow:0 26px 60px rgba(0,0,0,.55);
-  }
-  .shot__frame::after{
-    content:"";position:absolute;inset:-38px -22px;z-index:-1;border-radius:50%;
-    background:radial-gradient(closest-side,rgba(255,106,26,.22),transparent 72%);filter:blur(6px);
-  }
-  .shot img{height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:23px}
-  .shot__cap{color:var(--dim);font-size:10.5px;letter-spacing:.02em;white-space:nowrap}
-  .shot{isolation:isolate}
-  /* 中屏：虚线光环 */
-  .shot::before{
-    content:"";position:absolute;z-index:-1;width:clamp(280px,42vh,470px);aspect-ratio:1;border-radius:50%;
-    border:1px dashed rgba(255,255,255,.07);
-    background:radial-gradient(closest-side,rgba(255,106,26,.09),transparent 72%);
-    pointer-events:none;
-  }
+  /* 手机 */
+  .shot{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:0}
+  .shot__frame{position:relative;width:fit-content;padding:9px;border-radius:32px;
+    background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.02));
+    border:1px solid var(--line);box-shadow:0 34px 80px rgba(0,0,0,.6)}
+  .shot__frame::after{content:"";position:absolute;inset:-46px -28px;z-index:-1;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(255,106,26,.22),transparent 72%);filter:blur(8px)}
+  .shot img{height:min(64vh,540px);width:auto;border-radius:24px}
+  .shot figcaption{margin-top:12px;text-align:center;color:var(--dim);font-size:11px}
 
-  /* ---- 右：五项能力 ---- */
-  .caps{display:flex;flex-direction:column;justify-content:space-evenly;gap:clamp(8px,1.2vh,12px);min-height:0}
-  .cap{
-    position:relative;overflow:hidden;isolation:isolate;
-    display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;
-    flex:none;padding:clamp(9px,1.3vh,14px) 14px;border:1px solid var(--line);border-radius:12px;
-    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
-    transition:border-color .18s ease,background-color .18s ease;
-  }
-  /* 每屏一点点底色：角落光晕 + 巨大编号水印 + 右侧细竖线 */
-  .cap::before{
-    content:"";position:absolute;z-index:-1;right:-46px;top:-72px;width:220px;height:220px;border-radius:50%;
-    background:radial-gradient(closest-side,var(--tint,rgba(255,106,26,.3)),transparent 70%);
-    opacity:.55;pointer-events:none;
-  }
-  .cap::after{
-    content:attr(data-no);position:absolute;z-index:-1;right:10px;bottom:-18px;
-    font-size:clamp(40px,3.9vw,58px);font-weight:900;letter-spacing:-.05em;
-    color:rgba(255,255,255,.032);font-variant-numeric:tabular-nums;pointer-events:none;
-  }
-  .cap:nth-child(1){--tint:rgba(255,106,26,.42)}
-  .cap:nth-child(2){--tint:rgba(88,186,255,.34)}
-  .cap:nth-child(3){--tint:rgba(255,190,84,.32)}
-  .cap:nth-child(4){--tint:rgba(85,230,165,.30)}
-  .cap:nth-child(5){--tint:rgba(148,132,255,.32)}
-  .cap:hover{border-color:rgba(255,106,26,.42);background:rgba(255,106,26,.06)}
-  .cap__no{
-    display:grid;place-items:center;width:26px;height:26px;border-radius:8px;
-    background:rgba(255,106,26,.14);color:var(--accent-light);font-size:11px;font-weight:900;letter-spacing:.02em;
-  }
-  .cap__title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-  .cap__title b{font-size:clamp(13.5px,1.02vw,15px)}
-  .cap__title span{color:var(--dim);font-size:11px}
-  .cap__desc{color:var(--muted);font-size:clamp(11px,.86vw,12.3px);line-height:1.5;margin-top:1px}
-  .cap__spec{display:flex;flex-wrap:wrap;gap:0 9px;margin-top:4px;color:var(--dim);font-size:10.6px}
-  .cap__spec em{font-style:normal;color:#cfd6e2}
-  .cap__spec i{font-style:normal;color:var(--line-strong)}
+  /* ===================== 01 信号 ===================== */
+  .viz{position:relative;padding:clamp(18px,2.6vh,26px);border:1px solid var(--line);border-radius:20px;
+    background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.014));
+    box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+  .viz__head{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;letter-spacing:.04em}
+  .viz__head b{margin-left:auto;color:var(--accent,var(--orange-l));font-weight:800}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent,var(--orange));box-shadow:0 0 0 4px rgba(255,106,26,.14)}
 
-  .cap--media{grid-template-columns:auto 1fr auto}
-  .cap__thumb{
-    width:clamp(64px,6.4vw,96px);border-radius:8px;border:1px solid var(--line);
-    overflow:hidden;background:#000;align-self:center;
-  }
-  .cap__thumb img{width:100%;height:auto;object-fit:cover}
+  .scale{position:relative;display:flex;align-items:flex-end;gap:9px;height:clamp(132px,20vh,214px);margin-top:34px;padding:0 2px}
+  .scale b{flex:1;border-radius:4px 4px 2px 2px;background:rgba(255,255,255,.09);height:var(--h)}
+  .scale b.on{background:linear-gradient(180deg,var(--accent,var(--orange-l)),rgba(255,106,26,.35))}
+  .scale__mark{position:absolute;left:var(--x);top:-10px;bottom:-10px;width:1px;background:rgba(255,255,255,.32)}
+  .scale__mark::after{content:"";position:absolute;left:-3px;top:0;width:7px;height:7px;border-radius:50%;
+    background:#fff;box-shadow:0 0 10px rgba(255,255,255,.6)}
+  .scale__lab{display:flex;justify-content:space-between;margin-top:8px;color:var(--dim);font-size:11px}
 
-  /* ============ 页脚一条 ============ */
-  .bar{
-    position:relative;z-index:1;
-    flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;
-    padding:clamp(8px,1.3vh,14px) clamp(20px,2.6vw,44px);
-    border-top:1px solid var(--line);background:rgba(8,10,14,.72);
-    font-size:11.6px;color:var(--dim);
-  }
-  .bar::before{
-    content:"";position:absolute;top:-1px;left:0;right:0;height:1px;
-    background:linear-gradient(90deg,transparent,rgba(255,106,26,.55),rgba(255,255,255,.06) 55%,transparent);
-  }
-  .bar__label{color:var(--text);font-weight:800;font-size:11.6px;letter-spacing:.04em}
-  .bar__item{display:inline-flex;align-items:center;gap:6px}
-  .bar__item time{color:var(--accent-light);font-weight:700;font-variant-numeric:tabular-nums}
-  .bar__item span{color:var(--muted)}
-  .bar__spacer{flex:1;min-width:8px}
-  .bar a{color:var(--muted);font-weight:600}
-  .bar a:hover{color:var(--accent-light)}
-  .bar__dlg{color:var(--muted);font-weight:600}
-  .bar__dlg:hover{color:var(--accent-light)}
+  .sigrow{display:flex;align-items:baseline;gap:10px;margin-top:32px}
+  .sigrow b{font-size:clamp(34px,3.8vw,52px);font-weight:900;letter-spacing:-.03em;color:var(--accent,var(--orange))}
+  .sigrow span{color:var(--muted);font-size:12.4px}
 
-  /* ============ 弹层 ============ */
-  dialog{
-    width:min(560px,calc(100vw - 32px));max-height:82vh;padding:0;border:1px solid var(--line-strong);
-    border-radius:16px;background:var(--surface);color:var(--text);
-    box-shadow:0 40px 90px rgba(0,0,0,.7);overflow:auto;
-  }
+  .pipe{display:flex;align-items:center;gap:12px;margin-top:38px;flex-wrap:wrap}
+  .pipe span{padding:7px 13px;border:1px solid var(--line);border-radius:999px;font-size:12px;
+    color:var(--muted);background:rgba(255,255,255,.03)}
+  .pipe span.on{border-color:rgba(255,106,26,.5);color:#ffcba6;background:rgba(255,106,26,.12)}
+  .pipe i{color:var(--line-strong);font-style:normal}
+
+  /* ===================== 02 投屏 ===================== */
+  .monitor{border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;
+    box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.02)}
+  .monitor__bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(255,255,255,.05);
+    border-bottom:1px solid var(--line);color:var(--dim);font-size:11px;letter-spacing:.04em}
+  .monitor__bar b{margin-left:auto;color:#cfd6e2;font-weight:700}
+  .monitor img{width:100%;height:auto;background:#000}
+  .monitor__foot{display:flex;gap:16px;padding:11px 14px;background:rgba(255,255,255,.03);color:var(--dim);font-size:11px}
+  .monitor__foot em{font-style:normal;color:#cfd6e2}
+
+  /* ===================== 03 故障 ===================== */
+  .fault{padding:clamp(20px,2.8vh,28px);border:1px solid rgba(255,190,84,.28);border-radius:18px;
+    background:linear-gradient(180deg,rgba(255,190,84,.10),rgba(255,190,84,.02))}
+  .fault__title{display:flex;align-items:center;gap:10px}
+  .fault__title b{font-size:16px}
+  .fault__title span{margin-left:auto;font-size:11px;color:#ffd79a;border:1px solid rgba(255,190,84,.4);border-radius:999px;padding:2px 9px}
+  .fault__sub{color:var(--muted);font-size:12.2px;margin-top:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
+  .chips span{padding:7px 13px;border-radius:8px;background:rgba(0,0,0,.28);
+    border:1px solid rgba(255,190,84,.24);color:#ffd79a;font-size:11.4px}
+  .exports{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .exports span{padding:8px 14px;border-radius:9px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:#cfd6e2;font-size:11.4px}
+  .bars{display:flex;align-items:flex-end;gap:5px;height:clamp(70px,10vh,110px);margin-top:30px}
+  .bars i{flex:1;border-radius:3px;background:rgba(255,190,84,.22);height:var(--h)}
+  .bars i.hot{background:linear-gradient(180deg,#ffbe54,rgba(255,190,84,.28));box-shadow:0 0 14px rgba(255,190,84,.4)}
+
+  /* ===================== 04 仪表 ===================== */
+  .dash{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vh,20px)}
+  .dash div{padding:clamp(16px,3vh,32px);border:1px solid var(--line);border-radius:14px;
+    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012)),#0b0f14}
+  .dash span{display:block;color:var(--dim);font-size:11px;letter-spacing:.04em}
+  .dash b{display:block;margin-top:8px;font-size:clamp(24px,2.6vw,36px);font-weight:900;
+    letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .dash b em{font-style:normal;font-size:11px;font-weight:700;color:var(--dim);margin-left:3px}
+  .dash b.g{color:var(--green)}
+  .dash__note{margin-top:22px;color:var(--dim);font-size:12px}
+
+  /* ===================== 05 数据流 ===================== */
+  .flow{display:flex;flex-direction:column;gap:clamp(12px,1.8vh,22px)}
+  .flow__node{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:clamp(14px,2.2vh,24px) 18px;
+    border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035)}
+  .flow__node b{font-size:14.4px}
+  .flow__node span{color:var(--dim);font-size:12px}
+  .flow__node>div{display:grid;gap:2px}
+  .flow__node.off{opacity:.5;border-style:dashed}
+  .flow__icon{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;
+    background:rgba(148,132,255,.16);color:#cfc8ff;font-size:11px;font-weight:800}
+  .flow__arrow{color:var(--line-strong);font-size:11px;text-align:center;line-height:1}
+  .zeros{display:flex;gap:clamp(22px,3.4vw,48px);margin-top:40px}
+  .zeros div b{display:block;font-size:clamp(26px,2.8vw,38px);font-weight:900;color:var(--violet);letter-spacing:-.03em}
+  .zeros div span{color:var(--dim);font-size:11.4px}
+
+  /* ===================== 下载屏 ===================== */
+  .sec--dl .sec__in{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(20px,3vh,34px) clamp(40px,5vw,96px);align-items:center}
+  .dl{width:100%;text-align:left}
+  .dl h2{font-size:clamp(30px,3.6vw,44px)}
+  .dl__box{margin-top:clamp(22px,3.6vh,34px);padding:clamp(16px,2.4vh,22px);border:1px solid var(--line-strong);border-radius:16px;
+    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)),#0b0f14}
+  .dl__ver{font-size:clamp(19px,2.1vw,24px);font-weight:800}
+  .dl__meta{margin-top:8px;color:var(--dim);font-size:12.6px}
+  .dl__cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:clamp(16px,2.6vh,22px)}
+  .dl .notice{max-width:none;margin:clamp(20px,3.2vh,30px) 0 0;text-align:left}
+  .support{margin-top:clamp(20px,3.2vh,30px)}
+  .support__head{color:var(--dim);font-size:11.5px;letter-spacing:.1em;font-weight:800}
+  .support__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .support__card{display:grid;gap:5px;padding:14px;border:1px solid var(--line);border-radius:14px;
+    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012)),#0b0f14;text-align:left;
+    transition:border-color .18s,transform .18s}
+  .support__card:hover{border-color:rgba(255,106,26,.45);transform:translateY(-1px)}
+  .support__card b{font-size:13.4px}
+  .support__card span{color:var(--dim);font-size:11.4px;line-height:1.5}
+  .updates{margin-top:clamp(24px,4vh,36px);border-top:1px solid var(--line);padding-top:16px;text-align:left}
+  .updates__head{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:11.5px;letter-spacing:.1em;font-weight:800}
+  .updates__head a{margin-left:auto;letter-spacing:0;font-weight:700;color:var(--muted);font-size:11.5px}
+  .updates li{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:8px 0;
+    border-bottom:1px solid var(--line);font-size:12.6px;color:var(--muted)}
+  .updates li time{color:var(--orange-l);font-weight:800;font-variant-numeric:tabular-nums}
+  .dl__foot{display:flex;grid-column:1 / -1;justify-content:center;flex-wrap:wrap;gap:6px 18px;
+    margin-top:clamp(20px,3vh,30px);padding-top:14px;border-top:1px solid var(--line);color:var(--dim);font-size:11.4px}
+  .dl__foot button:hover,.dl__foot a:hover{color:var(--orange-l)}
+
+  /* ===================== 右侧进度点 ===================== */
+  .rail{position:fixed;right:clamp(12px,1.6vw,26px);top:50%;transform:translateY(-50%);z-index:30;
+    display:flex;flex-direction:column;gap:12px}
+  .rail a{position:relative;display:block;width:8px;height:8px;border-radius:50%;
+    background:rgba(255,255,255,.18);transition:background .2s,transform .2s}
+  .rail a::after{content:attr(data-label);position:absolute;right:18px;top:50%;transform:translateY(-50%);
+    padding:3px 8px;border-radius:6px;background:rgba(16,20,28,.92);border:1px solid var(--line);
+    color:var(--muted);font-size:10.5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s}
+  .rail a:hover::after{opacity:1}
+  .rail a.is-active{background:var(--orange);box-shadow:0 0 0 4px rgba(255,106,26,.16);transform:scale(1.12)}
+
+  /* ===================== 弹层 ===================== */
+  dialog{width:min(560px,calc(100vw - 32px));max-height:82vh;padding:0;border:1px solid var(--line-strong);
+    border-radius:16px;background:var(--surface);color:var(--text);box-shadow:0 40px 90px rgba(0,0,0,.72);overflow:auto}
   dialog::backdrop{background:rgba(4,6,9,.72);backdrop-filter:blur(3px)}
   .dlg__head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:18px 20px 0}
   .dlg__head h2{font-size:16px}
@@ -220,130 +312,271 @@
   .dlg__body{padding:14px 20px 18px}
   .terms{display:flex;flex-direction:column;gap:9px}
   .terms li{display:grid;grid-template-columns:auto 1fr;gap:8px;font-size:12.4px;line-height:1.6;color:var(--muted)}
+  .terms .n{color:var(--orange-l);font-weight:800;font-size:11.5px}
   .terms b{color:var(--text)}
-  .terms .n{color:var(--accent-light);font-weight:800;font-size:11.5px;padding-top:1px}
   .dlg__foot{padding:0 20px 18px;display:flex;gap:10px;flex-wrap:wrap}
-
   .tip{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-  .tip img{width:min(230px,52vw);border-radius:12px;border:1px solid var(--line);background:#fff}
+  .tip img{width:min(230px,52vw);height:auto;aspect-ratio:1/1;border-radius:12px;border:1px solid var(--line);background:#fff}
   .tip p{color:var(--dim);font-size:11.8px;max-width:34ch}
 
-  /* ============ 小屏 / 矮屏回落 ============ */
-  @media (max-width:1180px),(max-height:660px){
-    body{height:auto;min-height:100vh;overflow:auto}
-    .stage{grid-template-columns:1fr;padding:22px 20px 8px;gap:20px}
-    .intro{order:1;gap:12px}
-    .shot{order:2}
-    .shot__frame{padding:6px}
-    .shot img{height:min(58vh,520px)}
-    .caps{order:3;gap:8px}
-    .cap{flex:none}
-    .bar{position:static}
+  /* ===================== 窄屏 / 无动画 ===================== */
+  @media (max-width:980px){
+    html{scroll-snap-type:none}
+    .sec{min-height:0;padding:56px 0}
+    .sec__in{grid-template-columns:1fr;gap:26px}
+    .shot{order:-1}
+    .shot img{height:min(58vh,440px)}
+    .rail{display:none}
+    .dash{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;scroll-snap-type:none}
   }
 </style>
 </head>
 <body>
 
-<main class="stage">
-  <!-- 左：主张 + 下载 -->
-  <section class="pane intro" aria-labelledby="hero-title">
-    <div class="brand">
-      <span class="brand__mark" aria-hidden="true">LK</span>
-      <span class="brand__name"><b>力刻出发</b><span>力刻戈壁250</span></span>
+<nav class="rail" aria-label="页面分区">
+  <a href="#top" data-label="力刻出发" class="is-active" aria-current="true"></a>
+  <a href="#p1" data-label="01 无感解锁"></a>
+  <a href="#p2" data-label="02 车机投屏"></a>
+  <a href="#p3" data-label="03 ECU 报码"></a>
+  <a href="#p4" data-label="04 实时车况"></a>
+  <a href="#p5" data-label="05 完全本地化"></a>
+  <a href="#download" data-label="下载"></a>
+</nav>
+
+<!-- ============ 首屏 ============ -->
+<section class="sec sec--hero" id="top">
+  <div class="deco deco--radar" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="sec__in">
+    <div class="hero">
+      <div class="brand">
+        <img class="brand__logo" src="assets/app-icon.png" width="62" height="62" alt="力刻出发 应用图标" fetchpriority="high">
+        <span class="brand__name"><b>力刻出发</b><span>力刻戈壁250</span></span>
+      </div>
+      <span class="hero__pill">专为力刻戈壁250适配</span>
+      <h1>车钥匙、车况与仪表，<br>都装进<em>一部手机</em>。</h1>
+      <p class="sub">无感解锁、车况监听、ECU 报码与仪表投屏，全部在本机运行，不联网也没有账号。</p>
+      <p class="hero__meta"><b>2.19 MB</b><i>·</i><span>Android 8.0+</span><i>·</i><span>不联网 · 无账号</span></p>
+      <a class="hero__more" href="#download">看功能与下载</a>
+    </div>
+    <figure class="shot">
+      <div class="shot__frame">
+        <img src="assets/hero-home.webp" width="720" height="1608" alt="力刻出发首页真机截图：续航剩余 249 km、胎压 2.30/2.45、已连接并已开锁" fetchpriority="high">
+      </div>
+      <figcaption>真机运行画面 · 演示数据</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 01 无感解锁 ============ -->
+<section class="sec sec--p1" id="p1" style="--accent:#ff8a3d">
+  <div class="deco deco--radar" aria-hidden="true"><i></i><i></i></div>
+  <div class="sec__in">
+    <div>
+      <span class="kicker">01 无感解锁</span>
+      <h2>走近即<em>开锁</em></h2>
+      <p class="sub">手机与车辆蓝牙直连，靠近后自动开锁，不用掏手机；也可以在首页手动补发一次。</p>
+      <dl class="rows">
+        <div class="row"><dt>感应强度</dt><dd>低 / 中 / 高，对应 <b>−74 / −78 / −84 dBm</b></dd></div>
+        <div class="row"><dt>判定方式</dt><dd>最近 5 次信号取中位数，且 8 秒内收到车辆状态帧</dd></div>
+        <div class="row"><dt>防重复</dt><dd>已开锁、ACC 已通电或距上次开锁不足 90 秒时不再发送</dd></div>
+        <div class="row"><dt>开锁之后</dt><dd>16 秒内读一次 ACC；未通电补发一次，两次无应答即停止</dd></div>
+      </dl>
+    </div>
+    <div class="viz">
+      <div class="viz__head"><span class="dot"></span>蓝牙距离感应<b>已解锁</b></div>
+      <div class="scale" style="--x:62%">
+        <b style="--h:20%"></b><b style="--h:27%"></b><b style="--h:34%"></b><b style="--h:41%"></b><b style="--h:48%"></b><b style="--h:53%"></b><b style="--h:58%"></b>
+        <b class="on" style="--h:68%"></b><b class="on" style="--h:76%"></b><b class="on" style="--h:84%"></b><b class="on" style="--h:91%"></b><b class="on" style="--h:96%"></b>
+        <span class="scale__mark"></span>
+      </div>
+      <div class="scale__lab"><span>远</span><span>阈值 −78 dBm</span><span>近</span></div>
+      <div class="sigrow"><b>−78</b><span>dBm · 中档，信号进入阈值区间后发送开锁指令</span></div>
+      <div class="pipe">
+        <span class="on">靠近</span><i>→</i><span class="on">判阈</span><i>→</i><span class="on">发送开锁</span><i>→</i><span>读 ACC</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 车机投屏 ============ -->
+<section class="sec sec--p2" id="p2" style="--accent:#7cc6ff">
+  <div class="deco deco--streak" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="sec__in">
+    <div>
+      <span class="kicker">02 车机原生投屏</span>
+      <h2>把车联屏<em>搬到仪表</em></h2>
+      <p class="sub">走车辆原生投屏通道，把手机车联组件的虚拟显示屏直接投到 TFT；没导航时显示组件桌面，导航时全屏。</p>
+      <dl class="rows">
+        <div class="row"><dt>画面规格</dt><dd><b>1024 × 496、25 fps、H.264 硬件编码</b>，等比不拉伸</dd></div>
+        <div class="row"><dt>执行顺序</dt><dd>ACC 通电 → 仪表热点 → 车联画面 → 仪表显示，不跳步</dd></div>
+        <div class="row"><dt>异常恢复</dt><dd>画面停更重建解码并请求关键帧，连接中断自动重连</dd></div>
+        <div class="row"><dt>音频</dt><dd>只传画面、不接音频通道，蓝牙耳机保持原连接</dd></div>
+      </dl>
+    </div>
+    <figure class="monitor">
+      <div class="monitor__bar">仪表投屏<b>1024 × 496</b></div>
+      <img src="assets/proj-frame.webp" width="1024" height="488" alt="仪表投屏实拍：高德 3D 导航画面等比显示在车上仪表" loading="lazy">
+      <div class="monitor__foot"><span>1 通电</span><span>2 热点</span><span>3 画面</span><span>4 <em>仪表</em></span></div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 03 ECU 报码 ============ -->
+<section class="sec sec--p3" id="p3" style="--accent:#ffcf7a">
+  <div class="deco deco--wave" aria-hidden="true">
+    <svg viewBox="0 0 1200 180" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <path d="M0 120 L60 120 L80 96 L100 150 L120 60 L140 120 L220 120 L240 108 L260 132 L280 120 L420 120 L440 88 L460 156 L480 46 L500 120 L640 120 L660 112 L680 128 L700 120 L820 120 L840 96 L860 150 L880 54 L900 120 L1040 120 L1060 108 L1080 132 L1100 120 L1200 120" stroke="rgba(255,190,84,.5)" stroke-width="1.6"/>
+    </svg>
+  </div>
+  <div class="sec__in">
+    <div>
+      <span class="kicker">03 ECU 报码提醒</span>
+      <h2>故障<em>当下就提示</em></h2>
+      <p class="sub">车辆上报故障位时立即提醒，并把故障前后的关键报文一起留存，方便事后核对。</p>
+      <dl class="rows">
+        <div class="row"><dt>触发</dt><dd>状态帧中的告警位掩码变化即提示，首页铃铛同步标记</dd></div>
+        <div class="row"><dt>留存</dt><dd>故障前 <b>10 帧</b>、故障帧、故障后 <b>10 帧</b>，附字段说明</dd></div>
+        <div class="row"><dt>导出</dt><dd>原始报文表、<b>47 字段</b>宽表、xlsx 三表，均可直接打开</dd></div>
+      </dl>
+    </div>
+    <div class="fault">
+      <div class="fault__title"><span class="dot" style="background:#ffbe54;box-shadow:0 0 0 4px rgba(255,190,84,.16)"></span><b>检测到车辆故障码</b><span>1 条</span></div>
+      <p class="fault__sub">已记录，可导出核对</p>
+      <div class="bars">
+        <i style="--h:18%"></i><i style="--h:24%"></i><i style="--h:20%"></i><i style="--h:30%"></i><i class="hot" style="--h:96%"></i><i style="--h:34%"></i><i style="--h:26%"></i><i style="--h:22%"></i><i style="--h:18%"></i><i style="--h:24%"></i>
+      </div>
+      <div class="chips"><span>故障前 10 帧</span><span>故障帧</span><span>故障后 10 帧</span></div>
+      <div class="exports"><span>原始报文</span><span>47 字段宽表</span><span>xlsx</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 实时车况 ============ -->
+<section class="sec sec--p4" id="p4" style="--accent:#79f0bb">
+  <div class="deco deco--tick" aria-hidden="true"><i></i><i></i></div>
+  <div class="sec__in">
+    <div>
+      <span class="kicker">04 实时车况监测</span>
+      <h2>车况，<em>一直在线</em></h2>
+      <p class="sub">后台服务持续读取车辆状态帧，锁屏也会更新；连接中断后自动重连并保留上一帧。</p>
+      <dl class="rows">
+        <div class="row"><dt>实时读数</dt><dd>转速、车速、油门开度、水温、挡位、分段油耗、电瓶电压、前后胎压</dd></div>
+        <div class="row"><dt>续航估算</dt><dd>按满箱里程 320–360 km、油箱 10.0–10.4 L 与 48 小时油耗自学习</dd></div>
+        <div class="row"><dt>断链处理</dt><dd>自动重连，界面保留上一帧数据，不闪烁清零</dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="dash">
+        <div><span>转速</span><b class="g">4,250<em>rpm</em></b></div>
+        <div><span>车速</span><b class="g">48<em>km/h</em></b></div>
+        <div><span>水温</span><b class="g">86<em>℃</em></b></div>
+        <div><span>分段油耗</span><b class="g">2.8<em>L</em></b></div>
+        <div><span>电压</span><b class="g">13.8<em>V</em></b></div>
+        <div><span>胎压</span><b class="g">2.3/2.4<em>bar</em></b></div>
+      </div>
+      <p class="dash__note">状态帧 · 500 ms 一帧 · 监听中</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 完全本地化 ============ -->
+<section class="sec sec--p5" id="p5" style="--accent:#b3a6ff">
+  <div class="deco deco--orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="sec__in">
+    <div>
+      <span class="kicker">05 完全本地化</span>
+      <h2>数据<em>不出手机</em></h2>
+      <p class="sub">没有云端服务，也没有账号体系；档案、钥匙与日志都在应用私有目录里，断网照常使用。</p>
+      <dl class="rows">
+        <div class="row"><dt>账号</dt><dd>无需注册、登录，安装即用</dd></div>
+        <div class="row"><dt>网络</dt><dd>无对外上传逻辑，不依赖任何服务器接口</dd></div>
+        <div class="row"><dt>存储</dt><dd>车辆档案、数字钥匙、仪表参数、报文日志均在本机，加密保存</dd></div>
+        <div class="row"><dt>离线</dt><dd>断网状态下解锁、监听、报码与投屏照常工作</dd></div>
+      </dl>
+      <div class="zeros">
+        <div><b>0</b><span>账号注册</span></div>
+        <div><b>0</b><span>外部上传</span></div>
+        <div><b>0</b><span>云端依赖</span></div>
+      </div>
+    </div>
+    <div class="flow">
+      <div class="flow__node"><span class="flow__icon">车</span><div><b>力刻 戈壁250</b><span>蓝牙 / Wi-Fi 直连</span></div></div>
+      <p class="flow__arrow">↓</p>
+      <div class="flow__node"><span class="flow__icon">机</span><div><b>手机本机</b><span>监听 · 解码 · 编码</span></div></div>
+      <p class="flow__arrow">↓</p>
+      <div class="flow__node"><span class="flow__icon">存</span><div><b>本机存储</b><span>档案 · 密钥 · 日志，加密保存</span></div></div>
+      <p class="flow__arrow">↓</p>
+      <div class="flow__node off"><span class="flow__icon">云</span><div><b>外部服务器</b><span>不使用</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 下载屏 ============ -->
+<section class="sec sec--dl" id="download">
+  <div class="deco deco--burst" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="sec__in">
+    <div class="dl">
+      <span class="kicker">下载 · 反馈 · 支持</span>
+      <h2>用得不对劲，<em>直接说</em></h2>
+      <p class="sub">同一个包，车友免费自用；装不上、连不上，把手机型号和现象发来就行。</p>
+
+      <div class="dl__box">
+        <p class="dl__ver">力刻出发 v1.262</p>
+        <p class="dl__meta">2.19 MB · Android 8.0+ · 旧版可直接覆盖，不丢绑定参数</p>
+        <div class="dl__cta">
+          <a class="btn btn--primary" href="download/likechufa-v1.262.apk" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+            下载安装包
+          </a>
+          <a class="btn btn--ghost" href="CHANGELOG.md">完整更新日志</a>
+        </div>
+      </div>
+
+      <div class="notice">
+        <span><b>非开源项目 · 禁止倒卖与商用。</b>个人自研应用，源码不公开；本人及家人、力刻戈壁250 车友均可免费自用，禁止转售、倒卖、代装收费与任何商业使用。
+        <button type="button" data-open="dlg-license">查看授权条款</button></span>
+      </div>
     </div>
 
-    <span class="pill">专为力刻戈壁250适配</span>
+    <div>
+      <div class="support">
+        <p class="support__head">支持与反馈</p>
+        <div class="support__grid">
+          <a class="support__card" href="https://github.com/SHIQI-q/likechufa/issues/new?title=%E9%97%AE%E9%A2%98%E5%8F%8D%E9%A6%88%EF%BC%9A" target="_blank" rel="noopener">
+            <b>问题反馈</b>
+            <span>装不上、连不上、画面异常，带上手机型号与现象。</span>
+          </a>
+          <a class="support__card" href="https://github.com/SHIQI-q/likechufa/issues/new?title=%E5%8A%9F%E8%83%BD%E5%BB%BA%E8%AE%AE%EF%BC%9A" target="_blank" rel="noopener">
+            <b>功能建议</b>
+            <span>想要的车况项、车型适配、界面改动，都可以提。</span>
+          </a>
+          <button type="button" class="support__card" data-open="dlg-tip">
+            <b>打赏作者</b>
+            <span>觉得有用就随手支持一下，全凭自愿。</span>
+          </button>
+        </div>
+      </div>
 
-    <h1 id="hero-title">车钥匙、车况与仪表，<br>都装进<em>一部手机</em>。</h1>
-
-    <p class="lede">无感解锁、车况监听、ECU 报码与仪表投屏，全部在本机运行，不联网也没有账号。</p>
-
-    <p class="meta"><span><b>2.19 MB</b></span><i>·</i><span>Android 8.0+</span><i>·</i><span>不联网 · 无账号</span></p>
-
-    <div class="cta">
-      <a class="btn btn--primary" href="download/likechufa-v1.262.apk" download>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
-        下载安装包 v1.262
-      </a>
-      <a class="btn btn--ghost" href="CHANGELOG.md">完整更新日志</a>
+      <div class="updates">
+        <p class="updates__head">最近更新<a href="CHANGELOG.md">完整日志 CHANGELOG.md →</a></p>
+        <ul>
+          <li><time>12-29</time><span>修复荣耀「系统正忙」与连接超时；提升自动投屏成功率；日志实时刷新。</span></li>
+          <li><time>12-28</time><span>下车后仪表画面不再停住；到目的地不再误判关机；绑定二维码高清化。</span></li>
+          <li><time>12-27</time><span>支持 Car+ / CarLife+ 车联组件；投屏不接音频、耳机保活；地图兼容三家。</span></li>
+        </ul>
+      </div>
     </div>
 
-    <div class="notice">
-      <span><b>非开源项目 · 禁止倒卖与商用。</b>个人自研，源码不公开；车友可免费自用。
-      <button type="button" data-open="dlg-license">查看授权条款</button></span>
+    <div class="dl__foot">
+      <span>个人项目 · 非开源 · 禁止倒卖与商用</span>
+      <span>离线运行 · 无账号 · 数据不出本机</span>
+      <button type="button" data-open="dlg-license">授权条款</button>
     </div>
-  </section>
-
-  <!-- 中：真机运行态 -->
-  <section class="pane shot" aria-label="力刻出发真机运行画面">
-    <div class="shot__frame">
-      <img src="assets/hero-home.webp" width="720" height="1608" alt="力刻出发首页真机截图：续航剩余 249 km、胎压 2.30/2.45、已连接并已开锁" fetchpriority="high">
-    </div>
-    <span class="shot__cap">真机运行画面 · 演示数据</span>
-  </section>
-
-  <!-- 右：五项能力 -->
-  <section class="pane caps" aria-label="五项能力">
-
-    <article class="cap" data-no="01">
-      <span class="cap__no">01</span>
-      <div>
-        <div class="cap__title"><b>无感解锁</b><span>走近即开锁</span></div>
-        <p class="cap__desc">手机与车辆蓝牙直连，靠近自动开锁；首页也可手动补发一次。</p>
-        <p class="cap__spec"><em>−74 / −78 / −84 dBm</em><i>·</i><em>5 次中位数</em><i>·</i><em>90 秒防重复</em><i>·</i><em>16 秒补发一次</em></p>
-      </div>
-    </article>
-
-    <article class="cap cap--media" data-no="02">
-      <span class="cap__no">02</span>
-      <div>
-        <div class="cap__title"><b>车机原生投屏</b><span>投到 TFT 仪表</span></div>
-        <p class="cap__desc">走车辆原生通道，导航时全屏、无地图时显示车联组件桌面。</p>
-        <p class="cap__spec"><em>1024×496 · 25 fps</em><i>·</i><em>H.264 硬编</em><i>·</i><em>等比不拉伸</em><i>·</i><em>不接音频</em></p>
-      </div>
-      <span class="cap__thumb"><img src="assets/proj-frame.webp" width="1024" height="488" alt="仪表投屏实拍：1024×496 高德导航画面" loading="lazy"></span>
-    </article>
-
-    <article class="cap" data-no="03">
-      <span class="cap__no">03</span>
-      <div>
-        <div class="cap__title"><b>ECU 报码提醒</b><span>故障当下就提示</span></div>
-        <p class="cap__desc">告警位变化即提示，并把故障前后报文一起留存，方便事后核对。</p>
-        <p class="cap__spec"><em>前 10 帧 / 故障帧 / 后 10 帧</em><i>·</i><em>47 字段宽表</em><i>·</i><em>xlsx 导出</em></p>
-      </div>
-    </article>
-
-    <article class="cap" data-no="04">
-      <span class="cap__no">04</span>
-      <div>
-        <div class="cap__title"><b>实时车况监测</b><span>锁屏也在更新</span></div>
-        <p class="cap__desc">转速、车速、水温、挡位、分段油耗、电压、胎压持续读取，断链自动重连。</p>
-        <p class="cap__spec"><em>状态帧 500 ms</em><i>·</i><em>续航 320–360 km 估算</em><i>·</i><em>保留上一帧</em></p>
-      </div>
-    </article>
-
-    <article class="cap" data-no="05">
-      <span class="cap__no">05</span>
-      <div>
-        <div class="cap__title"><b>完全本地化</b><span>数据不出手机</span></div>
-        <p class="cap__desc">没有云端、没有账号；档案、钥匙与日志都在应用私有目录，断网照常使用。</p>
-        <p class="cap__spec"><em>0 账号</em><i>·</i><em>0 上传</em><i>·</i><em>本机加密存储</em></p>
-      </div>
-    </article>
-
-  </section>
-</main>
-
-<footer class="bar">
-  <span class="bar__label">最近更新</span>
-  <span class="bar__item"><time>12-29</time><span>修复荣耀「系统正忙」与连接超时，提升自动投屏成功率</span></span>
-  <span class="bar__item"><time>12-28</time><span>下车仪表画面不再停住，到目的地不再误判关机</span></span>
-  <span class="bar__item"><time>12-27</time><span>支持 Car+ / CarLife+，耳机保活、地图兼容三家</span></span>
-  <span class="bar__spacer"></span>
-  <a href="CHANGELOG.md">更新日志</a>
-  <button type="button" class="bar__dlg" data-open="dlg-license">授权条款</button>
-  <button type="button" class="bar__dlg" data-open="dlg-tip">赞赏支持</button>
-</footer>
+  </div>
+</section>
 
 <dialog id="dlg-license" aria-labelledby="lic-title">
   <div class="dlg__head">
@@ -412,6 +645,22 @@
       if (!d) return;
       d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
     });
+
+    var rail = Array.prototype.slice.call(document.querySelectorAll('.rail a'));
+    var secs = rail.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var idx = secs.indexOf(en.target);
+          rail.forEach(function (a, i) {
+            a.classList.toggle('is-active', i === idx);
+            if (i === idx) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
+          });
+        });
+      }, { threshold: 0.55 });
+      secs.forEach(function (s) { if (s) io.observe(s); });
+    }
   })();
 </script>
 </body>
