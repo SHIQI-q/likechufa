@@ -1,0 +1,47 @@
+name: seed-site
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+jobs:
+  seed:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch
+        run: |
+          set -e
+          mkdir -p assets download
+          curl -fsSL -o index.html "https://aka.doubaocdn.com/s/ztVkgVQYkM"
+          curl -fsSL -o CHANGELOG.md "https://aka.doubaocdn.com/s/x2RFhBeLmi"
+          curl -fsSL -o assets/hero-home.webp "https://aka.doubaocdn.com/s/zIyuN5PfVc"
+          curl -fsSL -o assets/proj-frame.webp "https://aka.doubaocdn.com/s/VYqpgCkLx5"
+          curl -fsSL -o assets/support-qr.png "https://aka.doubaocdn.com/s/KfMJOeVvDZ"
+          curl -fsSL -o download/likechufa-v1.262.apk "https://aka.doubaocdn.com/s/gal3iv47ev"
+          touch .nojekyll
+      - name: verify
+        run: |
+          set -e
+          test "$(stat -c%s index.html)" -eq 46494
+          test "$(stat -c%s CHANGELOG.md)" -eq 1930
+          test "$(stat -c%s assets/hero-home.webp)" -eq 86304
+          test "$(stat -c%s assets/proj-frame.webp)" -eq 28700
+          test "$(stat -c%s assets/support-qr.png)" -eq 4723
+          test "$(stat -c%s download/likechufa-v1.262.apk)" -eq 2292553
+          echo sizes-ok
+      - name: commit
+        run: |
+          git config user.name "seed-bot"
+          git config user.email "seed-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "seed: 发布页 / 更新日志 / 实拍图 / 安装包" || echo nothing-to-commit
+          git push
+      - name: enable-pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages" -f "source[branch]=main" -f "source[path]=/" || gh api -X PUT "repos/$GITHUB_REPOSITORY/pages" -f "source[branch]=main" -f "source[path]=/" || true
+          gh api "repos/$GITHUB_REPOSITORY/pages" || true
