@@ -1,0 +1,6 @@
+--- get1
+{"url":"https://api.github.com/repos/SHIQI-q/likechufa/pages","status":null,"cname":null,"custom_404":false,"html_url":"https://shiqi-q.github.io/likechufa/","build_type":"workflow","source":{"branch":"main","path":"/"},"public":true,"protected_domain_state":null,"pending_domain_unverified_at":null,"https_enforced":true}--- post
+{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pages/pages#create-a-apiname-pages-site","status":"403"}gh: Resource not accessible by integration (HTTP 403)
+--- get2
+{"url":"https://api.github.com/repos/SHIQI-q/likechufa/pages","status":null,"cname":null,"custom_404":false,"html_url":"https://shiqi-q.github.io/likechufa/","build_type":"workflow","source":{"branch":"main","path":"/"},"public":true,"protected_domain_state":null,"pending_domain_unverified_at":null,"https_enforced":true}--- token scopes
+{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/actions/permissions#get-github-actions-permissions-for-a-repository","status":"403"}gh: Resource not accessible by integration (HTTP 403)
