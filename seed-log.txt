@@ -1,6 +1,0 @@
-index.html rc=0 bytes=46494
-CHANGELOG.md rc=0 bytes=1930
-assets/hero-home.webp rc=0 bytes=86304
-assets/proj-frame.webp rc=0 bytes=28700
-assets/support-qr.png rc=0 bytes=4723
-download/likechufa-v1.262.apk rc=0 bytes=2292553
