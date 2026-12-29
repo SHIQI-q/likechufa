@@ -1,0 +1,24 @@
+date: Tue Dec 29 10:31:21 UTC 2026
+--- apk HEAD ---
+HTTP/2 302 
+server: volc-dcdn
+content-type: application/json
+content-length: 2
+location: https://p6-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/2a74764553134e9fba13d1bd75125c5a~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261229182250A4C96F9B3033757C084C&rrcfp=935dee89&x-expires=1799144700&x-signature=kA98bWceqep3wjQYkTwo8WuTkzE%3D
+date: Tue, 29 Dec 2026 10:31:22 GMT
+cache-control: public, max-age=604800
+x-tt-logid: 202612291831224AD90741892BE178146B
+server-timing: inner; dur=16, cdn-cache;desc=MISS, origin;dur=296, edge;dur=0, tt_agw; dur=5
+strict-transport-security: max-age=31536000; includeSubDomains
+x-tt-trace-host: 016d37c0c105abc1e32cc17a8b30ebda3a9deb49975070f4613b321de00dfaec26077735cec95b114bec35b2ad09577141f061793a0ecd4ceba321b372a615d0739e623925a15b38d73aba9488bb1d88eab94328525c8aba2c219c08c0efa4edbe
+x-tt-trace-tag: id=5
+x-tt-trace-id: 00-2612291831224AD90741892BE178146B-6C14D65B0269A58D-00
+x-tt-timestamp: 1798540282.592
+via: n098-096-213-027.oversea-US-MIO2.Creative
+--- apk body first bytes ---
+00000000: 7b7d                                     {}
+--- github raw ---
+raw_code=200
+--- dns ---
+2404:2280:180:0:3::c aka.doubaocdn.com.230b2a2545cfa773.queniuck.com aka.doubaocdn.com aka.doubaocdn.com.bytedns3.com
+2404:2280:180:0:3::d aka.doubaocdn.com.230b2a2545cfa773.queniuck.com aka.doubaocdn.com aka.doubaocdn.com.bytedns3.com
