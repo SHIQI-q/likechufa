@@ -32,5 +32,4 @@
 
 ---
 
-安装包：`download/likechufa-v1.263.apk`（2,292,553 字节）  
-SHA-256：`2C22AEE6B961CD41F9432FE4C3582B54877FFF535B06CCAE97DC9BBE53D4C394`
+安装包：`download/likechufa-v1.263.apk`
