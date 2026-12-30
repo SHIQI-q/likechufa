@@ -1,0 +1,30 @@
+name: seed-site
+on:
+  push:
+    paths:
+      - '.github/workflows/seed-site.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  seed:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch files
+        run: |
+          curl -fsSL 'https://aka.doubaocdn.com/s/2yCbNsxtFA' -o index.html
+          curl -fsSL 'https://aka.doubaocdn.com/s/YOXh4SO7L9' -o CHANGELOG.md
+          curl -fsSL 'https://aka.doubaocdn.com/s/M5G6COyJcL' -o download/likechufa-v1.263.apk
+      - name: Verify apk
+        run: |
+          echo '2C22AEE6B961CD41F9432FE4C3582B54877FFF535B06CCAE97DC9BBE53D4C394  download/likechufa-v1.263.apk' | sha256sum -c -
+      - name: Commit
+        run: |
+          git config user.name 'seed-bot'
+          git config user.email 'seed-bot@users.noreply.github.com'
+          git add index.html CHANGELOG.md download/likechufa-v1.263.apk
+          if git diff --cached --quiet; then echo 'no change'; exit 0; fi
+          git commit -m 'release: v1.263 apk and changelog'
+          git push
