@@ -318,16 +318,105 @@
   .tip{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
   .tip img{width:min(230px,52vw);height:auto;aspect-ratio:1/1;border-radius:12px;border:1px solid var(--line);background:#fff}
   .tip p{color:var(--dim);font-size:11.8px;max-width:34ch}
+  .m{display:none}
 
   /* ===================== 窄屏 / 无动画 ===================== */
   @media (max-width:980px){
     html{scroll-snap-type:none}
-    .sec{min-height:0;padding:56px 0}
-    .sec__in{grid-template-columns:1fr;gap:26px}
-    .shot{order:-1}
-    .shot img{height:min(58vh,440px)}
+    .sec{min-height:0;padding:54px 0}
+    .sec__in,.sec--p2 .sec__in,.sec--dl .sec__in{grid-template-columns:1fr;gap:32px}
+    .shot{order:2}
+    .shot img{height:min(50vh,420px)}
     .rail{display:none}
     .dash{grid-template-columns:repeat(2,1fr)}
+    .dl__foot{justify-content:flex-start}
+  }
+  @media (max-width:680px){
+    .d{display:none}
+    .m{display:block}
+    .x{display:none !important}
+    .sec{padding:34px 0 42px}
+    .sec__in,.sec--p2 .sec__in,.sec--dl .sec__in{width:calc(100% - 32px);gap:22px}
+    .deco{opacity:.65}
+
+    .brand__logo{width:50px;height:50px;border-radius:13px}
+    .brand__name b{font-size:15px}
+    .hero__pill{margin-top:20px;font-size:11px;padding:6px 11px}
+    .hero h1{font-size:clamp(27px,8.4vw,34px);line-height:1.22;margin-top:14px}
+    .hero .sub{font-size:14px;margin-top:16px}
+    .hero__meta{font-size:12px;gap:0 10px;margin-top:20px}
+    .hero__more{margin-top:24px;font-size:12.5px}
+    .shot img{height:min(42vh,330px)}
+    .shot figcaption{font-size:10.5px;margin-top:10px}
+
+    .sec h2{font-size:clamp(26px,8vw,32px);margin-top:12px}
+    .sub{font-size:13.8px;margin-top:14px;max-width:none}
+    .kicker{font-size:11px;letter-spacing:.1em}
+    .kicker::before{width:16px}
+
+    .rows{margin-top:24px}
+    .row{grid-template-columns:1fr;gap:5px;padding:12px 0}
+    .row dt{font-size:11.5px;letter-spacing:.06em}
+    .row dd{font-size:13.6px;line-height:1.6}
+
+    .scale{height:min(24vh,150px);margin-top:20px;gap:6px}
+    .scale__lab{font-size:10.5px}
+    .sigrow{margin-top:18px;flex-wrap:wrap;gap:6px}
+    .sigrow b{font-size:34px}
+    .sigrow span{font-size:11.8px}
+    .pipe{margin-top:20px;gap:6px}
+    .pipe span{padding:5px 10px;font-size:11px}
+    .viz,.monitor,.fault{border-radius:14px}
+
+    .fault{padding:16px}
+    .fault__title b{font-size:15px}
+    .chips{margin-top:16px;gap:6px}
+    .chips span{font-size:10.6px;padding:5px 9px}
+    .exports{display:none}
+    .bars{height:96px;margin-top:18px}
+
+    .dash{gap:9px}
+    .dash div{padding:12px 13px;border-radius:12px}
+    .dash span{font-size:10.5px}
+    .dash b{font-size:20px;margin-top:5px}
+    .dash b em{font-size:10px}
+    .dash__note{margin-top:16px;font-size:11px}
+
+    .flow{gap:9px}
+    .flow__node{padding:12px 13px;gap:10px}
+    .flow__node b{font-size:13.4px}
+    .flow__node span{font-size:11.4px}
+    .flow__icon{width:28px;height:28px;font-size:10.5px}
+    .zeros{gap:20px;margin-top:24px}
+    .zeros div b{font-size:23px}
+    .zeros div span{font-size:10.8px}
+
+    .monitor__bar{font-size:10.2px;padding:8px 10px}
+    .monitor__foot{font-size:10.2px;gap:10px;padding:8px 10px}
+
+    .dl__box{margin-top:22px;padding:14px}
+    .dl__ver{font-size:18px}
+    .dl__meta{font-size:11.8px;margin-top:6px}
+    .dl__cta{margin-top:16px;gap:8px}
+    .dl__cta .btn{flex:1 1 100%}
+    .btn{min-height:44px;padding:0 18px;font-size:13.5px;border-radius:11px}
+    .notice{margin-top:20px;padding:11px 12px;font-size:11.6px}
+    .dl .notice{max-width:none}
+
+    .support{margin-top:24px}
+    .support__grid{grid-template-columns:1fr;gap:8px;margin-top:10px}
+    .support__card{padding:13px 14px}
+    .updates{margin-top:26px;padding-top:14px}
+    .updates li{font-size:12.2px;gap:10px;padding:9px 0}
+    .updates__head,.updates__head a{font-size:10.8px}
+    .dl__foot{margin-top:24px;font-size:10.8px;gap:6px 14px}
+
+    dialog{width:calc(100vw - 20px);max-height:86vh}
+    .dlg__head{padding:16px 16px 0}
+    .dlg__body{padding:12px 16px 16px}
+    .dlg__foot{padding:0 16px 16px}
+    .terms li{font-size:12px}
+    .tip img{width:min(240px,64vw)}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;scroll-snap-type:none}
@@ -357,7 +446,7 @@
       </div>
       <span class="hero__pill">专为力刻戈壁250适配</span>
       <h1>车钥匙、车况与仪表，<br>都装进<em>一部手机</em>。</h1>
-      <p class="sub">无感解锁、车况监听、ECU 报码与仪表投屏，全部在本机运行，不联网也没有账号。</p>
+      <p class="sub"><span class="d">无感解锁、车况监听、ECU 报码与仪表投屏，全部在本机运行，不联网也没有账号。</span><span class="m">无感解锁、车况、报码与投屏，全在本机。</span></p>
       <p class="hero__meta"><b>2.19 MB</b><i>·</i><span>Android 8.0+</span><i>·</i><span>不联网 · 无账号</span></p>
       <a class="hero__more" href="#download">看功能与下载</a>
     </div>
@@ -377,12 +466,12 @@
     <div>
       <span class="kicker">01 无感解锁</span>
       <h2>走近即<em>开锁</em></h2>
-      <p class="sub">手机与车辆蓝牙直连，靠近后自动开锁，不用掏手机；也可以在首页手动补发一次。</p>
+      <p class="sub"><span class="d">手机与车辆蓝牙直连，靠近后自动开锁，不用掏手机；也可以在首页手动补发一次。</span><span class="m">手机与车辆蓝牙直连，走近自动开锁，不用掏手机。</span></p>
       <dl class="rows">
         <div class="row"><dt>感应强度</dt><dd>低 / 中 / 高，对应 <b>−74 / −78 / −84 dBm</b></dd></div>
         <div class="row"><dt>判定方式</dt><dd>最近 5 次信号取中位数，且 8 秒内收到车辆状态帧</dd></div>
-        <div class="row"><dt>防重复</dt><dd>已开锁、ACC 已通电或距上次开锁不足 90 秒时不再发送</dd></div>
-        <div class="row"><dt>开锁之后</dt><dd>16 秒内读一次 ACC；未通电补发一次，两次无应答即停止</dd></div>
+        <div class="row x"><dt>防重复</dt><dd>已开锁、ACC 已通电或距上次开锁不足 90 秒时不再发送</dd></div>
+        <div class="row x"><dt>开锁之后</dt><dd>16 秒内读一次 ACC；未通电补发一次，两次无应答即停止</dd></div>
       </dl>
     </div>
     <div class="viz">
@@ -408,11 +497,11 @@
     <div>
       <span class="kicker">02 车机原生投屏</span>
       <h2>把车联屏<em>搬到仪表</em></h2>
-      <p class="sub">走车辆原生投屏通道，把手机车联组件的虚拟显示屏直接投到 TFT；没导航时显示组件桌面，导航时全屏。</p>
+      <p class="sub"><span class="d">走车辆原生投屏通道，把手机车联组件的虚拟显示屏直接投到 TFT；没导航时显示组件桌面，导航时全屏。</span><span class="m">走车辆原生投屏通道，把车联组件的虚拟屏直接投到 TFT。</span></p>
       <dl class="rows">
         <div class="row"><dt>画面规格</dt><dd><b>1024 × 496、25 fps、H.264 硬件编码</b>，等比不拉伸</dd></div>
-        <div class="row"><dt>执行顺序</dt><dd>ACC 通电 → 仪表热点 → 车联画面 → 仪表显示，不跳步</dd></div>
-        <div class="row"><dt>异常恢复</dt><dd>画面停更重建解码并请求关键帧，连接中断自动重连</dd></div>
+        <div class="row x"><dt>执行顺序</dt><dd>ACC 通电 → 仪表热点 → 车联画面 → 仪表显示，不跳步</dd></div>
+        <div class="row x"><dt>异常恢复</dt><dd>画面停更重建解码并请求关键帧，连接中断自动重连</dd></div>
         <div class="row"><dt>音频</dt><dd>只传画面、不接音频通道，蓝牙耳机保持原连接</dd></div>
       </dl>
     </div>
@@ -435,10 +524,10 @@
     <div>
       <span class="kicker">03 ECU 报码提醒</span>
       <h2>故障<em>当下就提示</em></h2>
-      <p class="sub">车辆上报故障位时立即提醒，并把故障前后的关键报文一起留存，方便事后核对。</p>
+      <p class="sub"><span class="d">车辆上报故障位时立即提醒，并把故障前后的关键报文一起留存，方便事后核对。</span><span class="m">故障位一变就提示，故障前后的关键报文一并留存。</span></p>
       <dl class="rows">
         <div class="row"><dt>触发</dt><dd>状态帧中的告警位掩码变化即提示，首页铃铛同步标记</dd></div>
-        <div class="row"><dt>留存</dt><dd>故障前 <b>10 帧</b>、故障帧、故障后 <b>10 帧</b>，附字段说明</dd></div>
+        <div class="row x"><dt>留存</dt><dd>故障前 <b>10 帧</b>、故障帧、故障后 <b>10 帧</b>，附字段说明</dd></div>
         <div class="row"><dt>导出</dt><dd>原始报文表、<b>47 字段</b>宽表、xlsx 三表，均可直接打开</dd></div>
       </dl>
     </div>
@@ -461,10 +550,10 @@
     <div>
       <span class="kicker">04 实时车况监测</span>
       <h2>车况，<em>一直在线</em></h2>
-      <p class="sub">后台服务持续读取车辆状态帧，锁屏也会更新；连接中断后自动重连并保留上一帧。</p>
+      <p class="sub"><span class="d">后台服务持续读取车辆状态帧，锁屏也会更新；连接中断后自动重连并保留上一帧。</span><span class="m">后台持续读状态帧，锁屏也更新，断链自动重连。</span></p>
       <dl class="rows">
         <div class="row"><dt>实时读数</dt><dd>转速、车速、油门开度、水温、挡位、分段油耗、电瓶电压、前后胎压</dd></div>
-        <div class="row"><dt>续航估算</dt><dd>按满箱里程 320–360 km、油箱 10.0–10.4 L 与 48 小时油耗自学习</dd></div>
+        <div class="row x"><dt>续航估算</dt><dd>按满箱里程 320–360 km、油箱 10.0–10.4 L 与 48 小时油耗自学习</dd></div>
         <div class="row"><dt>断链处理</dt><dd>自动重连，界面保留上一帧数据，不闪烁清零</dd></div>
       </dl>
     </div>
@@ -489,12 +578,12 @@
     <div>
       <span class="kicker">05 完全本地化</span>
       <h2>数据<em>不出手机</em></h2>
-      <p class="sub">没有云端服务，也没有账号体系；档案、钥匙与日志都在应用私有目录里，断网照常使用。</p>
+      <p class="sub"><span class="d">没有云端服务，也没有账号体系；档案、钥匙与日志都在应用私有目录里，断网照常使用。</span><span class="m">无云端、无账号，档案密钥日志都在本机，断网照用。</span></p>
       <dl class="rows">
         <div class="row"><dt>账号</dt><dd>无需注册、登录，安装即用</dd></div>
-        <div class="row"><dt>网络</dt><dd>无对外上传逻辑，不依赖任何服务器接口</dd></div>
+        <div class="row x"><dt>网络</dt><dd>无对外上传逻辑，不依赖任何服务器接口</dd></div>
         <div class="row"><dt>存储</dt><dd>车辆档案、数字钥匙、仪表参数、报文日志均在本机，加密保存</dd></div>
-        <div class="row"><dt>离线</dt><dd>断网状态下解锁、监听、报码与投屏照常工作</dd></div>
+        <div class="row x"><dt>离线</dt><dd>断网状态下解锁、监听、报码与投屏照常工作</dd></div>
       </dl>
       <div class="zeros">
         <div><b>0</b><span>账号注册</span></div>
@@ -521,7 +610,7 @@
     <div class="dl">
       <span class="kicker">下载 · 反馈 · 支持</span>
       <h2>用得不对劲，<em>直接说</em></h2>
-      <p class="sub">同一个包，车友免费自用；装不上、连不上，把手机型号和现象发来就行。</p>
+      <p class="sub"><span class="d">同一个包，车友免费自用；装不上、连不上，把手机型号和现象发来就行。</span><span class="m">车友免费自用；装不上就把手机型号和现象发来。</span></p>
 
       <div class="dl__box">
         <p class="dl__ver">力刻出发 v1.262</p>
@@ -536,7 +625,7 @@
       </div>
 
       <div class="notice">
-        <span><b>非开源项目 · 禁止倒卖与商用。</b>个人自研应用，源码不公开；本人及家人、力刻戈壁250 车友均可免费自用，禁止转售、倒卖、代装收费与任何商业使用。
+        <span><b>非开源项目 · 禁止倒卖与商用。</b><span class="d">个人自研应用，源码不公开；本人及家人、力刻戈壁250 车友均可免费自用，禁止转售、倒卖、代装收费与任何商业使用。</span><span class="m">源码不公开；车友可免费自用，禁止转售、倒卖与商业使用。</span>
         <button type="button" data-open="dlg-license">查看授权条款</button></span>
       </div>
     </div>
@@ -545,18 +634,18 @@
       <div class="support">
         <p class="support__head">支持与反馈</p>
         <div class="support__grid">
-          <a class="support__card" href="https://github.com/SHIQI-q/likechufa/issues/new?title=%E9%97%AE%E9%A2%98%E5%8F%8D%E9%A6%88%EF%BC%9A" target="_blank" rel="noopener">
-            <b>问题反馈</b>
-            <span>装不上、连不上、画面异常，带上手机型号与现象。</span>
-          </a>
+          <button type="button" class="support__card" data-open="dlg-tip">
+            <b>打赏作者</b>
+            <span>请作者喝杯咖啡，全凭自愿。</span>
+          </button>
           <a class="support__card" href="https://github.com/SHIQI-q/likechufa/issues/new?title=%E5%8A%9F%E8%83%BD%E5%BB%BA%E8%AE%AE%EF%BC%9A" target="_blank" rel="noopener">
             <b>功能建议</b>
             <span>想要的车况项、车型适配、界面改动，都可以提。</span>
           </a>
-          <button type="button" class="support__card" data-open="dlg-tip">
-            <b>打赏作者</b>
-            <span>觉得有用就随手支持一下，全凭自愿。</span>
-          </button>
+          <a class="support__card" href="https://github.com/SHIQI-q/likechufa/issues/new?title=%E9%97%AE%E9%A2%98%E5%8F%8D%E9%A6%88%EF%BC%9A" target="_blank" rel="noopener">
+            <b>问题反馈</b>
+            <span>装不上、连不上、画面异常，带上手机型号与现象。</span>
+          </a>
         </div>
       </div>
 
@@ -565,7 +654,7 @@
         <ul>
           <li><time>12-29</time><span>修复荣耀「系统正忙」与连接超时；提升自动投屏成功率；日志实时刷新。</span></li>
           <li><time>12-28</time><span>下车后仪表画面不再停住；到目的地不再误判关机；绑定二维码高清化。</span></li>
-          <li><time>12-27</time><span>支持 Car+ / CarLife+ 车联组件；投屏不接音频、耳机保活；地图兼容三家。</span></li>
+          <li class="x"><time>12-27</time><span>支持 Car+ / CarLife+ 车联组件；投屏不接音频、耳机保活；地图兼容三家。</span></li>
         </ul>
       </div>
     </div>
